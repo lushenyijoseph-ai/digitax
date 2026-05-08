@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>DigiTax Masaka | Smart Revenue Collection | Fully Responsive</title>
+    <!-- Tailwind CSS v3 + Bootstrap Icons + Font Awesome + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* reset & base responsive */
+        * {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(15, 59, 44, 0.06) 0%, rgba(30, 111, 92, 0.03) 100%);
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        /* responsive glassmorphism with mobile-first touch */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        @media (min-width: 768px) {
+            .glass-card {
+                border-radius: 2rem;
+            }
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            border-color: rgba(30, 111, 92, 0.25);
+        }
+        
+        /* USSD terminal - fully responsive */
+        .ussd-terminal {
+            background: rgba(11, 43, 38, 0.94);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        @media (min-width: 640px) {
+            .ussd-terminal {
+                border-radius: 2rem;
+            }
+        }
+        
+        .ussd-screen-content {
+            background: rgba(5, 32, 28, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 1.2rem;
+            min-height: 260px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        
+        @media (max-width: 480px) {
+            .ussd-screen-content {
+                min-height: 220px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* responsive inputs and animations */
+        .responsive-input {
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .responsive-input:focus {
+            background: white;
+            border-color: #1e6f5c;
+            box-shadow: 0 0 0 3px rgba(30, 111, 92, 0.2);
+            outline: none;
+        }
+        
+        /* responsive grid gaps */
+        .responsive-grid {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: 1fr;
+        }
+        
+        @media (min-width: 768px) {
+            .responsive-grid {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .responsive-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.75rem;
+            }
+        }
+        
+        /* scrollbar custom */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #1e6f5c;
+            border-radius: 10px;
+        }
+        
+        /* button hover & active states */
+        .btn-responsive {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-responsive:active {
+            transform: scale(0.97);
+        }
+        
+        /* responsive typography */
+        .responsive-title {
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+        @media (min-width: 640px) {
+            .responsive-title {
+                font-size: 1.875rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .responsive-title {
+                font-size: 2.25rem;
+            }
+        }
+        
+        /* defaulter row responsive */
+        .defaulter-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        @media (max-width: 480px) {
+            .defaulter-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        /* compliance map responsive */
+        .compliance-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: space-between;
+        }
+        @media (max-width: 480px) {
+            .compliance-wrapper {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+        
+        /* badge responsive */
+        .header-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        /* image and spacing */
+        img, svg, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* touch-friendly targets */
+        button, .clickable, [role="button"] {
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+        
+        /* ensure no overflow */
+        .container-custom {
+            width: 100%;
+            max-width: 1440px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container-custom {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .container-custom {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container-custom py-4 md:py-6 lg:py-8">
+        <!-- header section - fully responsive with flex wrap -->
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6 md:mb-8">
+            <div class="flex items-center gap-3 flex-wrap">
+                <div class="h-11 w-11 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-gradient-to-br from-[#1e6f5c] to-[#0f3b2c] flex items-center justify-center shadow-lg">
+                    <i class="fas fa-file-invoice-dollar text-white text-lg md:text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="responsive-title font-extrabold tracking-tight bg-gradient-to-r from-[#0f3b2c] to-[#1e6f5c] bg-clip-text text-transparent">DigiTax Masaka</h1>
+                    <p class="text-xs md:text-sm text-gray-600 font-medium flex items-center gap-1 flex-wrap">
+                        <i class="fas fa-cloud-upload-alt text-[#1e6f5c] text-xs"></i> Real-time revenue • USSD • Smart Census
+                    </p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold text-[#1e6f5c] shadow-sm"><i class="fas fa-mobile-alt mr-1"></i> *285# active</span>
+                <span class="bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold text-[#1e6f5c] shadow-sm"><i class="fas fa-chart-line mr-1"></i> Live sync</span>
+                <span class="bg-white/60 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs md:text-sm font-semibold text-[#1e6f5c] shadow-sm"><i class="fas fa-shield-alt mr-1"></i> GovCloud</span>
+            </div>
+        </div>
+
+        <!-- responsive 3 column grid -->
+        <div class="responsive-grid">
+            <!-- 1 - USSD Card -->
+            <div class="glass-card p-0 overflow-hidden flex flex-col h-full">
+                <div class="px-4 py-3 md:px-5 md:py-4 flex items-center justify-between border-b border-white/30 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-[#1e6f5c]/10 p-1.5 md:p-2 rounded-xl"><i class="fas fa-mobile-alt text-[#1e6f5c] text-base md:text-xl"></i></div>
+                        <h2 class="font-bold text-gray-800 text-base md:text-lg">USSD / SMS Channel</h2>
+                    </div>
+                    <div class="bg-black/10 px-2 py-1 rounded-full text-[10px] md:text-xs font-mono">*285#</div>
+                </div>
+                <div class="p-3 md:p-4 flex-1">
+                    <div class="ussd-terminal p-3 md:p-4 text-white">
+                        <div class="flex justify-between items-center text-[10px] md:text-xs text-white/60 mb-2">
+                            <span><i class="fas fa-signal"></i> DigiTax • Masaka City Council</span>
+                            <span><i class="far fa-clock"></i> <span id="ussdTime">LIVE</span></span>
+                        </div>
+                        <div class="ussd-screen-content p-3 md:p-4 text-xs md:text-sm leading-relaxed font-mono" id="ussdMessages"></div>
+                        <div class="mt-3 md:mt-4 flex gap-2">
+                            <input type="text" id="ussdInput" class="flex-1 bg-white/20 backdrop-blur-sm border border-white/20 rounded-full px-3 py-2 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-[#e9b35f] text-xs md:text-sm" placeholder="Enter option / TIN / amount">
+                            <button id="ussdSendBtn" class="bg-[#e9b35f] hover:bg-[#d9a24e] text-gray-900 font-bold px-4 md:px-5 rounded-full transition-all shadow-md btn-responsive text-xs md:text-sm"><i class="fas fa-paper-plane"></i> Send</button>
+                        </div>
+                        <p class="text-[9px] md:text-[10px] text-white/50 mt-2 text-center"><i class="fas fa-info-circle"></i> 1=Pay, 2=Balance, 3=Receipts, 4=Fraud</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 - Field Agent App Card -->
+            <div class="glass-card p-0 overflow-hidden flex flex-col h-full">
+                <div class="px-4 py-3 md:px-5 md:py-4 flex items-center justify-between border-b border-white/30 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-[#1e6f5c]/10 p-1.5 md:p-2 rounded-xl"><i class="fas fa-clipboard-list text-[#1e6f5c] text-base md:text-xl"></i></div>
+                        <h2 class="font-bold text-gray-800 text-base md:text-lg">Field Agent App</h2>
+                    </div>
+                    <div class="text-[10px] md:text-xs bg-gray-100 rounded-full px-2 py-1">Census Mode</div>
+                </div>
+                <div class="p-3 md:p-5 flex-1">
+                    <form id="propertyForm">
+                        <div class="mb-3 md:mb-4">
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1"><i class="fas fa-building me-1 text-[#1e6f5c]"></i> Property type</label>
+                            <select id="propType" class="w-full p-2.5 md:p-3 rounded-xl border border-gray-200 bg-white/70 backdrop-blur-sm focus:ring-2 focus:ring-[#1e6f5c] transition-all responsive-input text-sm">
+                                <option>Residential</option><option>Commercial</option><option>Mixed</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 md:mb-4">
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1"><i class="fas fa-map-marker-alt"></i> GPS Coordinates</label>
+                            <input type="text" id="gpsCoord" readonly class="w-full p-2.5 md:p-3 rounded-xl border border-gray-200 bg-gray-50/80 text-gray-600 text-xs md:text-sm">
+                        </div>
+                        <div class="mb-3 md:mb-4">
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1"><i class="fas fa-camera"></i> Photo simulation</label>
+                            <div class="flex flex-wrap gap-2 items-center">
+                                <button type="button" id="simulatePhotoBtn" class="bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-xl text-xs md:text-sm font-medium transition-all btn-responsive"><i class="fas fa-camera-retro"></i> Take Photo</button>
+                                <span id="photoStatus" class="text-[11px] md:text-xs text-gray-500">No photo</span>
+                            </div>
+                        </div>
+                        <div class="mb-3 md:mb-4">
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1"><i class="fas fa-layer-group"></i> Number of units</label>
+                            <input type="number" id="units" value="1" min="1" class="w-full p-2.5 md:p-3 rounded-xl border border-gray-200 responsive-input text-sm">
+                        </div>
+                        <div class="mb-4 md:mb-5">
+                            <label class="block text-xs md:text-sm font-semibold text-gray-700 mb-1"><i class="fas fa-pen-alt"></i> Description / Address</label>
+                            <input type="text" id="propertyDesc" placeholder="e.g., Shop 12, Main Market" value="Kampala Road Stall" class="w-full p-2.5 md:p-3 rounded-xl border border-gray-200 responsive-input text-sm">
+                        </div>
+                        <button type="button" id="savePropertyBtn" class="w-full py-2.5 md:py-3 bg-gradient-to-r from-[#1e6f5c] to-[#0f5545] text-white font-bold rounded-xl shadow-md hover:shadow-xl transition-all flex items-center justify-center gap-2 btn-responsive text-sm"><i class="fas fa-save"></i> Register & Generate TIN</button>
+                    </form>
+                    <div id="propertyResult" class="mt-4 hidden transition-all duration-300"></div>
+                    <p class="text-[10px] md:text-[11px] text-gray-400 mt-3 text-center"><i class="fas fa-sync-alt"></i> Offline-ready sync • Auto TIN</p>
+                </div>
+            </div>
+
+            <!-- 3 - City Dashboard Card -->
+            <div class="glass-card p-0 overflow-hidden flex flex-col h-full">
+                <div class="px-4 py-3 md:px-5 md:py-4 flex items-center justify-between border-b border-white/30 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-[#1e6f5c]/10 p-1.5 md:p-2 rounded-xl"><i class="fas fa-chart-line text-[#1e6f5c] text-base md:text-xl"></i></div>
+                        <h2 class="font-bold text-gray-800 text-base md:text-lg">City Treasurer Dashboard</h2>
+                    </div>
+                    <div class="text-[10px] md:text-xs bg-green-100 text-green-700 rounded-full px-2 py-1"><i class="fas fa-chart-simple"></i> Live</div>
+                </div>
+                <div class="p-3 md:p-5 flex-1">
+                    <!-- responsive stats grid -->
+                    <div class="grid grid-cols-2 gap-2 md:gap-3 mb-4 md:mb-5">
+                        <div class="bg-white/50 backdrop-blur-sm rounded-xl p-2 md:p-3 text-center">
+                            <p class="text-[10px] md:text-xs text-gray-500"><i class="fas fa-wallet"></i> Today</p>
+                            <p id="todayCollectionSpan" class="text-sm md:text-xl font-extrabold text-[#1e6f5c]">UGX 0</p>
+                        </div>
+                        <div class="bg-white/50 backdrop-blur-sm rounded-xl p-2 md:p-3 text-center">
+                            <p class="text-[10px] md:text-xs text-gray-500"><i class="fas fa-calendar-week"></i> This Month</p>
+                            <p id="monthCollectionSpan" class="text-sm md:text-xl font-extrabold text-[#1e6f5c]">UGX 0</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-1 mb-2 flex-wrap gap-1">
+                        <span class="font-semibold text-gray-700 text-xs md:text-sm"><i class="fas fa-receipt"></i> Recent payments</span>
+                        <span class="text-[9px] md:text-[10px] bg-gray-100 px-2 py-0.5 rounded-full">latest</span>
+                    </div>
+                    <div id="paymentHistoryList" class="custom-scroll max-h-[180px] md:max-h-[210px] overflow-y-auto mb-3 space-y-2"></div>
+                    <hr class="my-2 md:my-3 border-white/40">
+                    <div class="flex items-center gap-2"><i class="fas fa-exclamation-triangle text-amber-600 text-xs md:text-sm"></i><span class="font-semibold text-xs md:text-sm">Top defaulters</span></div>
+                    <div id="defaulterList" class="mt-2 space-y-2 mb-3"></div>
+                    <div id="reminderFeedback" class="text-[11px] md:text-xs text-[#1e6f5c] mt-1 text-center"></div>
+                    <!-- compliance map responsive -->
+                    <div class="mt-3 md:mt-4 bg-white/40 backdrop-blur-sm p-2 md:p-3 rounded-xl">
+                        <div class="compliance-wrapper">
+                            <span class="text-[11px] md:text-xs font-semibold"><i class="fas fa-map"></i> Compliance map</span>
+                            <div class="flex flex-wrap gap-2 md:gap-3 text-[10px] md:text-xs">
+                                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#2e7d64]"></span> Central >80%</span>
+                                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#e9b35f]"></span> Nyendo 50-80%</span>
+                                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#c44536]"></span> Bwala <50%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer responsive -->
+        <footer class="text-center text-[11px] md:text-sm text-gray-500 mt-8 md:mt-10 pb-2 flex flex-wrap justify-center gap-3 md:gap-6">
+            <span><i class="fas fa-shield-alt text-[#1e6f5c]"></i> Secure cloud (AWS)</span>
+            <span><i class="fas fa-qrcode"></i> Digital receipts with QR</span>
+            <span><i class="fas fa-mobile-alt"></i> USSD *285# | MoMo (MTN/Airtel)</span>
+        </footer>
+    </div>
+
+    <script>
+        // ------------------------ FULLY RESPONSIVE DATA LAYER (MVP) -------------------------
+        let payments = [];
+        const DEFAULT_TAX = 100000;
+        let taxBalances = {
+            "TIN-7890": DEFAULT_TAX,
+            "TIN-1234": DEFAULT_TAX,
+            "MKN-001": DEFAULT_TAX,
+            "DGT-1001": 350000,
+            "DGT-1002": 210000,
+            "DGT-1003": 150000
+        };
+        let receiptCounter = 8921;
+        let ussdState = { step: "main", tempTin: null };
+
+        // Helper: update dashboard UI
+        function updateDashboard() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            let todaySum = 0, monthSum = 0;
+            payments.forEach(p => {
+                const payDate = new Date(p.timestamp);
+                if (payDate.toISOString().split('T')[0] === todayStr) todaySum += p.amount;
+                if (payDate.getMonth() === currentMonth && payDate.getFullYear() === currentYear) monthSum += p.amount;
+            });
+            document.getElementById("todayCollectionSpan").innerHTML = `UGX ${todaySum.toLocaleString()}`;
+            document.getElementById("monthCollectionSpan").innerHTML = `UGX ${monthSum.toLocaleString()}`;
+            const paymentContainer = document.getElementById("paymentHistoryList");
+            if (payments.length === 0) {
+                paymentContainer.innerHTML = `<div class="text-gray-400 text-center py-2 text-xs md:text-sm bg-white/30 rounded-xl"><i class="far fa-clock"></i> No payments yet. Use USSD.</div>`;
+            } else {
+                paymentContainer.innerHTML = payments.slice().reverse().map(p => `
+                    <div class="flex flex-wrap justify-between items-center bg-white/50 backdrop-blur-sm p-2 rounded-xl text-xs md:text-sm gap-1">
+                        <div><span class="font-mono font-bold">${p.receiptId}</span><span class="text-gray-600 ml-1">${p.tin}</span></div>
+                        <div class="font-semibold text-[#1e6f5c]">UGX ${p.amount.toLocaleString()}</div>
+                        <div class="text-[9px] md:text-[10px] text-gray-400">${new Date(p.timestamp).toLocaleTimeString()}</div>
+                    </div>
+                `).join('');
+            }
+            // defaulter list responsive
+            const defaultersList = [
+                { tin: "DGT-1001", name: "Mukasa Traders", amount: 350000 },
+                { tin: "DGT-1002", name: "Nabbanja Hardware", amount: 210000 },
+                { tin: "DGT-1003", name: "Katwe Market Assoc", amount: 150000 }
+            ];
+            const defaulterContainer = document.getElementById("defaulterList");
+            defaulterContainer.innerHTML = defaultersList.map(d => `
+                <div class="defaulter-item bg-amber-50/70 p-2 rounded-xl">
+                    <div class="flex flex-wrap gap-1 items-center"><span class="font-bold text-xs md:text-sm">${d.tin}</span><span class="text-[11px] md:text-xs text-gray-600">${d.name}</span></div>
+                    <div class="font-semibold text-red-700 text-xs md:text-sm">UGX ${d.amount.toLocaleString()}</div>
+                    <button class="reminder-btn bg-[#c44536] hover:bg-red-700 text-white text-[10px] md:text-[11px] px-2 py-1 rounded-full transition-all btn-responsive" data-tin="${d.tin}"><i class="fas fa-bell"></i> Remind</button>
+                </div>
+            `).join('');
+            attachReminderEvents();
+        }
+
+        function processPayment(tin, amount, isPartial = false) {
+            if (!taxBalances[tin]) taxBalances[tin] = DEFAULT_TAX;
+            let due = taxBalances[tin];
+            let payAmount = amount;
+            if (!isPartial && amount > due) payAmount = due;
+            if (payAmount <= 0 || due <= 0) return { success: false, msg: "No balance" };
+            let newBalance = due - payAmount;
+            if (newBalance < 0) newBalance = 0;
+            taxBalances[tin] = newBalance;
+            const receiptNum = `DTM-${receiptCounter++}`;
+            const newPayment = { tin, amount: payAmount, receiptId: receiptNum, timestamp: new Date().toISOString() };
+            payments.push(newPayment);
+            updateDashboard();
+            return { success: true, receiptId: receiptNum, balanceLeft: newBalance, paidAmount: payAmount };
+        }
+
+        function getBalance(tin) {
+            if (taxBalances[tin] === undefined) taxBalances[tin] = DEFAULT_TAX;
+            return taxBalances[tin];
+        }
+
+        function renderUssdMessage(message, options = null) {
+            const msgDiv = document.getElementById("ussdMessages");
+            let html = `<span class="text-[#c0f2e8] break-words">${message.replace(/\n/g, '<br>')}</span>`;
+            if (options && options.length) {
+                html += '<br><br>';
+                options.forEach((opt, idx) => { html += `<span class="text-[#e9b35f]">${idx+1}.</span> ${opt}<br>`; });
+                html += '<br><span class="text-white/60 text-[10px]">Reply with option:</span>';
+            }
+            msgDiv.innerHTML = html;
+        }
+
+        function resetUssdState() {
+            ussdState = { step: "main", tempTin: null };
+            renderUssdMessage("Welcome to DigiTax Masaka.<br>1. Pay Tax<br>2. Check Balance<br>3. My Receipts<br>4. Report Fraud", ["Pay Tax", "Check Balance", "My Receipts", "Report Fraud"]);
+        }
+
+        function handleUssdInput(input) {
+            let step = ussdState.step;
+            input = input.trim();
+            if (step === "main") {
+                if (input === "1") { ussdState.step = "await_tin_pay"; renderUssdMessage("Enter TIN or NIN:"); return; }
+                if (input === "2") { ussdState.step = "await_tin_balance"; renderUssdMessage("Enter TIN:"); return; }
+                if (input === "3") { ussdState.step = "await_tin_receipts"; renderUssdMessage("Enter TIN:"); return; }
+                if (input === "4") { renderUssdMessage("🚨 Fraud reported! SMS 'FRAUD' to 8822. 0 → Menu"); ussdState.step = "after_report"; return; }
+                renderUssdMessage("Invalid", ["Pay","Balance","Receipts","Report Fraud"]); return;
+            }
+            if (step === "after_report") { if (input === "0") resetUssdState(); else renderUssdMessage("Type 0 for menu"); return; }
+            if (step === "await_tin_balance") {
+                let tin = input.toUpperCase(); let bal = getBalance(tin);
+                renderUssdMessage(`TIN: ${tin}\n💰 Balance: UGX ${bal.toLocaleString()}\n\n0 → Menu`);
+                ussdState.step = "balance_done"; return;
+            }
+            if (step === "balance_done") { if (input === "0") resetUssdState(); else renderUssdMessage("0 for menu"); return; }
+            if (step === "await_tin_receipts") {
+                let tin = input.toUpperCase(); let userReceipts = payments.filter(p => p.tin === tin);
+                if (!userReceipts.length) renderUssdMessage(`TIN ${tin}: no receipts. 0 → Menu`);
+                else { let lines = userReceipts.map(p => `${p.receiptId} - UGX ${p.amount.toLocaleString()} on ${new Date(p.timestamp).toLocaleDateString()}`).join("\n"); renderUssdMessage(`📜 Receipts:\n${lines}\n\n0 → Menu`); }
+                ussdState.step = "receipt_done"; return;
+            }
+            if (step === "receipt_done") { if (input === "0") resetUssdState(); else renderUssdMessage("0 for menu"); return; }
+            if (step === "await_tin_pay") {
+                let tin = input.toUpperCase(); let balDue = getBalance(tin);
+                ussdState.tempTin = tin; ussdState.step = "pay_amount_choice";
+                renderUssdMessage(`TIN: ${tin}\nDue: UGX ${balDue.toLocaleString()}\n1. Full payment\n2. Partial\n0. Cancel`);
+                return;
+            }
+            if (step === "pay_amount_choice") {
+                if (input === "0") { resetUssdState(); return; }
+                if (input === "1") {
+                    let tin = ussdState.tempTin; let due = getBalance(tin);
+                    if (due <= 0) { renderUssdMessage(`No balance. 0 menu`); ussdState.step = "balance_done"; return; }
+                    let result = processPayment(tin, due, false);
+                    if (result.success) renderUssdMessage(`✅ Payment UGX ${result.paidAmount.toLocaleString()} success! Receipt #${result.receiptId}. New bal: UGX ${result.balanceLeft.toLocaleString()}\n0 → Menu`);
+                    else renderUssdMessage(`Error: ${result.msg}`);
+                    ussdState.step = "pay_finished";
+                } else if (input === "2") { ussdState.step = "await_partial_amount"; renderUssdMessage(`Enter partial amount (UGX):`); }
+                else { renderUssdMessage(`Invalid option`); }
+                return;
+            }
+            if (step === "await_partial_amount") {
+                let amountRaw = parseInt(input);
+                if (isNaN(amountRaw) || amountRaw <= 0) { renderUssdMessage("Enter valid amount:"); return; }
+                let tin = ussdState.tempTin; let due = getBalance(tin);
+                if (amountRaw > due) { renderUssdMessage(`Amount > balance (${due.toLocaleString()}). Try again:`); return; }
+                let result = processPayment(tin, amountRaw, true);
+                if (result.success) renderUssdMessage(`✅ Partial UGX ${result.paidAmount.toLocaleString()} done. Receipt #${result.receiptId}. Remaining: UGX ${result.balanceLeft.toLocaleString()}\n0 → Menu`);
+                else renderUssdMessage(`Failed: ${result.msg}`);
+                ussdState.step = "pay_finished"; return;
+            }
+            if (step === "pay_finished") { if (input === "0") resetUssdState(); else renderUssdMessage("Type 0 for menu"); return; }
+            resetUssdState();
+        }
+
+        // event handlers
+        document.getElementById("simulatePhotoBtn")?.addEventListener("click", () => { document.getElementById("photoStatus").innerHTML = "📸 Captured ✓"; });
+        document.getElementById("savePropertyBtn")?.addEventListener("click", () => {
+            let propType = document.getElementById("propType").value;
+            let gps = document.getElementById("gpsCoord").value;
+            let units = document.getElementById("units").value;
+            let desc = document.getElementById("propertyDesc").value;
+            let photoOk = document.getElementById("photoStatus").innerText.includes("Captured") ? "Yes" : "No";
+            let tinNumber = "TIN-" + Math.floor(Math.random() * 9000 + 1000);
+            let resultDiv = document.getElementById("propertyResult");
+            resultDiv.classList.remove("hidden");
+            resultDiv.innerHTML = `<div class="bg-white/70 backdrop-blur-sm rounded-xl p-3 border border-green-200 shadow-sm text-xs md:text-sm"><i class="fas fa-check-circle text-green-600"></i> <span class="font-semibold">Property registered!</span><br><strong>TIN:</strong> ${tinNumber}<br><strong>Type:</strong> ${propType} | Units: ${units}<br><div class="mt-2 bg-[#0f3b2c] text-white text-center py-1 rounded-full text-[11px]">✅ New TIN: ${tinNumber}</div></div>`;
+            if (!taxBalances[tinNumber]) taxBalances[tinNumber] = DEFAULT_TAX;
+            updateDashboard();
+        });
+
+        function attachReminderEvents() {
+            document.querySelectorAll(".reminder-btn").forEach(btn => {
+                btn.removeEventListener("click", reminderHandler);
+                btn.addEventListener("click", reminderHandler);
+            });
+        }
+        function reminderHandler(e) {
+            let tin = e.currentTarget.getAttribute("data-tin");
+            let feed = document.getElementById("reminderFeedback");
+            feed.innerHTML = `<i class="fas fa-check-circle"></i> 📨 Reminder sent to ${tin} (SMS)`;
+            setTimeout(() => { if(feed) feed.innerHTML = ""; }, 2500);
+        }
+
+        document.getElementById("ussdSendBtn").addEventListener("click", () => {
+            let inp = document.getElementById("ussdInput").value;
+            if (!inp) return;
+            handleUssdInput(inp);
+            document.getElementById("ussdInput").value = "";
+        });
+        document.getElementById("ussdInput").addEventListener("keypress", (e) => { if (e.key === "Enter") document.getElementById("ussdSendBtn").click(); });
+        
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => {
+                document.getElementById("gpsCoord").value = `${pos.coords.latitude.toFixed(5)}°, ${pos.coords.longitude.toFixed(5)}° (Live)`;
+            }, () => { document.getElementById("gpsCoord").value = "0.3287°S, 31.7342°E (simulated)"; });
+        } else { document.getElementById("gpsCoord").value = "0.3287°S, 31.7342°E (demo)"; }
+        
+        resetUssdState();
+        updateDashboard();
+        attachReminderEvents();
+        setInterval(() => { let t = document.getElementById("ussdTime"); if(t) t.innerText = new Date().toLocaleTimeString(); }, 1000);
+    </script>
+</body>
+</html>
